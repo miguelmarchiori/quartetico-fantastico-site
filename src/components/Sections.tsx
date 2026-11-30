@@ -235,7 +235,7 @@ export function Footer() {
     <footer id="contato" className="footer">
       <div className="container footer-inner">
         <div className="footer-cta" data-reveal>
-          <p className="label"><span>06</span><i />Contato</p>
+          <p className="label"><span>07</span><i />Contato</p>
           <h2 className="display">Vamos<br />conversar?</h2>
           <a className="button" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
             Fale com a equipe no Instagram <ArrowUpRight size={18} />
