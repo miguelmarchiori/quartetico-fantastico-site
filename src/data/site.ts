@@ -15,10 +15,12 @@ export const INSTAGRAM_HANDLE = '@quartetofantastico_sesi';
 export const ROBOT_MODEL_URL: string | null = './models/robo.glb';
 
 /**
- * Ajuste do modelo .glb (em graus). Modelos gerados por IA a partir de uma foto vêm inclinados no ângulo
- * da câmera; estes valores deixam o robô de pé no chão e de frente (+z). Se trocar o .glb, revise.
+ * Ajuste do modelo .glb. Modelos gerados por IA a partir de uma foto vêm inclinados no ângulo da câmera;
+ * tiltX/rollZ/yaw/pitch/roll (graus) deixam as esteiras apoiadas no chão e a frente virada para +z.
+ * sink: quanto (fração do comprimento) o modelo desce para as esteiras tocarem o chão, já que a IA
+ * inventa uma "barriga" embaixo do robô. Se trocar o .glb, revise.
  */
-export const ROBOT_MODEL_FIX = { tiltX: 45, rollZ: -17, yaw: 140, pitch: 21 };
+export const ROBOT_MODEL_FIX = { tiltX: 45, rollZ: -17, yaw: 140, pitch: 32, roll: 2, sink: 0.042 };
 
 /** Foto principal da seção "Quem nós somos". null = moldura com placeholder. */
 export const FOTO_EQUIPE: string | null = null;

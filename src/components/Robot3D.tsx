@@ -112,7 +112,7 @@ export default function Robot3D({ progress, onReady, onFail }: Props) {
           fix.rotation.set(deg(ROBOT_MODEL_FIX.tiltX), deg(ROBOT_MODEL_FIX.yaw), deg(ROBOT_MODEL_FIX.rollZ), 'YZX');
           const level = new THREE.Group();
           level.add(fix);
-          level.rotation.x = deg(ROBOT_MODEL_FIX.pitch);
+          level.rotation.set(deg(ROBOT_MODEL_FIX.pitch), 0, deg(ROBOT_MODEL_FIX.roll), 'ZYX');
           const model = new THREE.Group();
           model.add(level);
           // a textura já tem a luz da foto: material fosco, sem brilho de plástico
@@ -130,10 +130,10 @@ export default function Robot3D({ progress, onReady, onFail }: Props) {
           floor.scale.setScalar(GLB_SIZE / 3.6); // anéis e sombra acompanham o tamanho
           bounds.setFromObject(model);
           const center = bounds.getCenter(new THREE.Vector3());
-          model.position.set(-center.x, -bounds.min.y, -center.z);
+          model.position.set(-center.x, -bounds.min.y - ROBOT_MODEL_FIX.sink * GLB_SIZE, -center.z);
           pivot.add(model);
           // mira a câmera no meio do robô (a altura muda de modelo para modelo)
-          target.y = (bounds.max.y - bounds.min.y) * 0.5;
+          target.y = (bounds.max.y - bounds.min.y) * 0.5 - ROBOT_MODEL_FIX.sink * GLB_SIZE;
           resize();
           hasModel = true;
         })
