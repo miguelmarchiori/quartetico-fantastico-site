@@ -17,6 +17,8 @@ type Props = {
 const BASE_YAW = 0.62;
 /** Metade da distância entre as esteiras: define quanto cada uma anda num giro de 180°. */
 const TRACK_HALF = 0.92;
+/** Maior medida horizontal do robô .glb na cena (quanto maior, maior ele aparece na hero). */
+const GLB_SIZE = 4.1;
 
 export default function Robot3D({ progress, onReady, onFail }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -110,7 +112,7 @@ export default function Robot3D({ progress, onReady, onFail }: Props) {
           fix.rotation.set(deg(ROBOT_MODEL_FIX.tiltX), deg(ROBOT_MODEL_FIX.yaw), deg(ROBOT_MODEL_FIX.rollZ), 'YZX');
           const level = new THREE.Group();
           level.add(fix);
-          level.rotation.x = deg(ROBOT_MODEL_FIX.pitch);
+          level.rotation.set(deg(ROBOT_MODEL_FIX.pitch), 0, deg(ROBOT_MODEL_FIX.roll), 'ZYX');
           const model = new THREE.Group();
           model.add(level);
           // a textura já tem a luz da foto: material fosco, sem brilho de plástico
@@ -124,13 +126,14 @@ export default function Robot3D({ progress, onReady, onFail }: Props) {
           });
           const bounds = new THREE.Box3().setFromObject(model);
           const size = bounds.getSize(new THREE.Vector3());
-          model.scale.setScalar(3.1 / Math.max(size.x, size.z, 0.001));
+          model.scale.setScalar(GLB_SIZE / Math.max(size.x, size.z, 0.001));
+          floor.scale.setScalar(GLB_SIZE / 3.6); // anéis e sombra acompanham o tamanho
           bounds.setFromObject(model);
           const center = bounds.getCenter(new THREE.Vector3());
-          model.position.set(-center.x, -bounds.min.y, -center.z);
+          model.position.set(-center.x, -bounds.min.y - ROBOT_MODEL_FIX.sink * GLB_SIZE, -center.z);
           pivot.add(model);
           // mira a câmera no meio do robô (a altura muda de modelo para modelo)
-          target.y = (bounds.max.y - bounds.min.y) * 0.5;
+          target.y = (bounds.max.y - bounds.min.y) * 0.5 - ROBOT_MODEL_FIX.sink * GLB_SIZE;
           resize();
           hasModel = true;
         })
@@ -149,7 +152,7 @@ export default function Robot3D({ progress, onReady, onFail }: Props) {
       // garante que o robô caiba na largura em telas estreitas (celular)
       const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const fitHeight = 4.6;
-      const fitWidth = 4.2 / aspect;
+      const fitWidth = 4.9 / aspect;
       const dist = Math.max(fitHeight, fitWidth) / (2 * tanHalf);
       camera.position.set(0, target.y + dist * 0.2, dist);
       camera.lookAt(target);
