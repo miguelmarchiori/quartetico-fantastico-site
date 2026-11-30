@@ -2,6 +2,10 @@
 
 Site da equipe Quarteto Fantástico (SESI Apucarana — PR), modalidade Resgate da OBR.
 
+**Endereço oficial:** https://quartetico-fantastico-site.vercel.app
+
+O deploy é só pela Vercel (projeto `quartetico-fantastico-site`): todo merge na `main` atualiza o site sozinho, e cada PR ganha um link de prévia temporário para testes.
+
 ## Estrutura da página
 
 1. **Hero**: fundo preto, robô 3D no meio e o nome da equipe atrás com as letras "vazando" por cima do robô. Ao rolar, o robô gira 180°.
