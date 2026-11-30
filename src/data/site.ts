@@ -57,3 +57,6 @@ export const trajetoria = [
     texto: 'Cada temporada começa na bancada: mais testes, mais código, um robô melhor.',
   },
 ];
+
+/** Nome e número nas costas da camisa 3D da seção de marketing. */
+export const CAMISA = { nome: 'Marchiori', numero: '4' };

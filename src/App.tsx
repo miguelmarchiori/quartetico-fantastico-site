@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Marketing from './components/Marketing';
 import { About, Competitions, Footer, Gallery, Team, WhatWeDo } from './components/Sections';
 
 /** Revela com animação todo elemento marcado com data-reveal quando entra na tela. */
@@ -35,6 +36,7 @@ export default function App() {
         <Competitions />
         <Team />
         <Gallery />
+        <Marketing />
       </main>
       <Footer />
     </>
