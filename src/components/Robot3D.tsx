@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { ROBOT_MODEL_URL } from '../data/site';
 import { buildRobot } from './robotModel';
+import { disposeTree, makeShadowTexture } from './threeUtils';
 
 type Props = {
   /** Progresso do scroll da hero, de 0 a 1. 0 = de frente, 1 = girou 180°. */
@@ -16,29 +17,6 @@ type Props = {
 const BASE_YAW = 0.62;
 /** Metade da distância entre as esteiras: define quanto cada uma anda num giro de 180°. */
 const TRACK_HALF = 0.92;
-
-function makeShadowTexture() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 256;
-  const g = c.getContext('2d')!;
-  const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-  grad.addColorStop(0, 'rgba(0,0,0,0.85)');
-  grad.addColorStop(0.55, 'rgba(0,0,0,0.35)');
-  grad.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 256, 256);
-  return new THREE.CanvasTexture(c);
-}
-
-function disposeTree(obj: THREE.Object3D) {
-  obj.traverse((o) => {
-    const mesh = o as THREE.Mesh;
-    if (mesh.geometry) mesh.geometry.dispose();
-    const mat = mesh.material as THREE.Material | THREE.Material[] | undefined;
-    if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
-    else mat?.dispose();
-  });
-}
 
 export default function Robot3D({ progress, onReady, onFail }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);

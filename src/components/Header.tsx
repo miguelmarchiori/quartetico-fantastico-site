@@ -9,6 +9,7 @@ const links = [
   ['Onde competimos', '#competicoes'],
   ['A equipe', '#equipe'],
   ['Fotos', '#fotos'],
+  ['Marketing', '#marketing'],
 ] as const;
 
 export default function Header() {
