@@ -21,7 +21,7 @@ O deploy é só pela Vercel (projeto `quartetico-fantastico-site`): todo merge n
 Os textos, integrantes e fotos ficam em **`src/data/site.ts`**.
 
 - **Fotos**: coloque o arquivo em `public/images/` e use `'./images/arquivo.jpg'` no campo `foto` (ou em `FOTO_EQUIPE` e `galeria`).
-- **Modelo 3D real do robô**: exporte em `.glb`, salve em `public/models/robo.glb` e troque `ROBOT_MODEL_URL` para `'./models/robo.glb'`. Enquanto ele for `null`, o site usa o robô 3D desenhado em código (`src/components/Robot3D.tsx`).
+- **Modelo 3D real do robô**: exporte em `.glb`, salve em `public/models/robo.glb` e troque `ROBOT_MODEL_URL` para `'./models/robo.glb'`. Enquanto ele for `null`, o site usa o robô 3D desenhado em código a partir da foto do robô real (`src/components/robotModel.ts`; a cena e a animação ficam em `src/components/Robot3D.tsx`).
 
 ## Tecnologias
 
