@@ -12,7 +12,13 @@ export const INSTAGRAM_HANDLE = '@quartetofantastico_sesi';
  * Quando tiverem o modelo exportado (Studio, Onshape, Blender...), coloquem em
  * public/models/robo.glb e troquem para: './models/robo.glb'
  */
-export const ROBOT_MODEL_URL: string | null = null;
+export const ROBOT_MODEL_URL: string | null = './models/robo.glb';
+
+/**
+ * Ajuste do modelo .glb (em graus). Modelos gerados por IA a partir de uma foto vêm inclinados no ângulo
+ * da câmera; estes valores deixam o robô de pé no chão e de frente (+z). Se trocar o .glb, revise.
+ */
+export const ROBOT_MODEL_FIX = { tiltX: 45, rollZ: -17, yaw: 140, pitch: 21 };
 
 /** Foto principal da seção "Quem nós somos". null = moldura com placeholder. */
 export const FOTO_EQUIPE: string | null = null;
