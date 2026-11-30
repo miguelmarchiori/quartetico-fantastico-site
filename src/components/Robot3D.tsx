@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { MutableRefObject } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { ROBOT_MODEL_URL } from '../data/site';
+import { ROBOT_MODEL_FIX, ROBOT_MODEL_URL } from '../data/site';
 import { buildRobot } from './robotModel';
 import { disposeTree, makeShadowTexture } from './threeUtils';
 
@@ -84,6 +84,7 @@ export default function Robot3D({ progress, onReady, onFail }: Props) {
     scene.add(pivot);
 
     let updateRobot: ((dist: number) => void) | null = null;
+    let hasModel = false;
     let disposed = false;
 
     const logo = new THREE.TextureLoader().load('./images/brasao-quarteto.png');
@@ -94,6 +95,7 @@ export default function Robot3D({ progress, onReady, onFail }: Props) {
       const built = buildRobot(logo);
       pivot.add(built.robot);
       updateRobot = built.update;
+      hasModel = true;
     };
 
     if (ROBOT_MODEL_URL) {
@@ -101,15 +103,36 @@ export default function Robot3D({ progress, onReady, onFail }: Props) {
         .then(({ GLTFLoader }) => new GLTFLoader().loadAsync(ROBOT_MODEL_URL!))
         .then((gltf) => {
           if (disposed) return;
-          const model = gltf.scene;
+          const deg = THREE.MathUtils.degToRad;
+          // endireita o modelo: inclinação da foto, depois deixa a frente em +z, depois acerta o nariz
+          const fix = new THREE.Group();
+          fix.add(gltf.scene);
+          fix.rotation.set(deg(ROBOT_MODEL_FIX.tiltX), deg(ROBOT_MODEL_FIX.yaw), deg(ROBOT_MODEL_FIX.rollZ), 'YZX');
+          const level = new THREE.Group();
+          level.add(fix);
+          level.rotation.x = deg(ROBOT_MODEL_FIX.pitch);
+          const model = new THREE.Group();
+          model.add(level);
+          // a textura já tem a luz da foto: material fosco, sem brilho de plástico
+          gltf.scene.traverse((o) => {
+            const mat = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+            if (mat && 'roughness' in mat) {
+              mat.roughness = 0.85;
+              mat.metalness = 0;
+              mat.envMapIntensity = 0.6;
+            }
+          });
           const bounds = new THREE.Box3().setFromObject(model);
           const size = bounds.getSize(new THREE.Vector3());
-          const scale = 1.9 / Math.max(size.y, 0.001);
-          model.scale.setScalar(scale);
+          model.scale.setScalar(3.1 / Math.max(size.x, size.z, 0.001));
           bounds.setFromObject(model);
           const center = bounds.getCenter(new THREE.Vector3());
           model.position.set(-center.x, -bounds.min.y, -center.z);
           pivot.add(model);
+          // mira a câmera no meio do robô (a altura muda de modelo para modelo)
+          target.y = (bounds.max.y - bounds.min.y) * 0.5;
+          resize();
+          hasModel = true;
         })
         .catch(() => !disposed && useProcedural());
     } else {
@@ -168,7 +191,7 @@ export default function Robot3D({ progress, onReady, onFail }: Props) {
 
       ring1.scale.setScalar(1 + Math.sin(t * 1.6) * 0.015);
       renderer.render(scene, camera);
-      if (first) {
+      if (first && hasModel) {
         first = false;
         cb.current.onReady();
       }
